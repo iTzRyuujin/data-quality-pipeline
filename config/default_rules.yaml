@@ -1,0 +1,47 @@
+general:
+  missing_threshold: 0.05   # max 5% missing values per column allowed
+
+columns:
+  temperature:
+    min: 15.0
+    max: 85.0
+    unit: "°C"
+    outlier_method: zscore  # options: zscore, iqr
+    outlier_threshold: 3.0
+    check_drift: true
+    drift_window: 50
+    drift_threshold: 5.0
+
+  pressure:
+    min: 0.5
+    max: 12.0
+    unit: "bar"
+    outlier_method: iqr
+    outlier_threshold: 1.5
+    check_drift: false
+
+  voltage:
+    min: 3.0
+    max: 5.5
+    unit: "V"
+    outlier_method: zscore
+    outlier_threshold: 3.0
+    check_drift: true
+    drift_window: 30
+    drift_threshold: 0.3
+
+  rotational_speed:
+    min: 0.0
+    max: 3000.0
+    unit: "rpm"
+    outlier_method: iqr
+    outlier_threshold: 1.5
+    check_drift: false
+
+  torque:
+    min: 0.0
+    max: 80.0
+    unit: "Nm"
+    outlier_method: zscore
+    outlier_threshold: 3.0
+    check_drift: false
