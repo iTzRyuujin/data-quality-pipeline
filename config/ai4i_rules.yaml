@@ -1,0 +1,51 @@
+# Validation rules for AI4I 2020 Predictive Maintenance Dataset (UCI)
+# Ranges derived from dataset documentation: doi.org/10.24432/C5HS5C
+# Bounds based on 3-sigma rule: mu +/- 3*sigma covers 99.7% of normal values
+
+general:
+  missing_threshold: 0.01  # dataset is documented as complete — flag any missing
+
+columns:
+  air_temperature:
+    min: 293.0
+    max: 307.0
+    unit: "K"
+    outlier_method: zscore
+    outlier_threshold: 3.5
+    check_drift: true
+    drift_window: 100
+    drift_threshold: 2.0
+
+  process_temperature:
+    min: 303.0
+    max: 317.0
+    unit: "K"
+    outlier_method: zscore
+    outlier_threshold: 3.5
+    check_drift: true
+    drift_window: 100
+    drift_threshold: 2.0
+
+  rotational_speed:
+    min: 1000.0
+    max: 3000.0
+    unit: "rpm"
+    outlier_method: iqr
+    outlier_threshold: 1.5
+    check_drift: false
+
+  torque:
+    min: 5.0
+    max: 75.0
+    unit: "Nm"
+    outlier_method: zscore
+    outlier_threshold: 3.0
+    check_drift: false
+
+  tool_wear:
+    min: 0.0
+    max: 260.0
+    unit: "min"
+    outlier_method: iqr
+    outlier_threshold: 1.5
+    check_drift: false
